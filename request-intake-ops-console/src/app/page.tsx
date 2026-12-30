@@ -9,11 +9,11 @@ export default function HomePage() {
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-              S
+              M
             </div>
             <div>
               <span className="text-sm font-semibold text-slate-900">
-                SERVOPS
+                MondOps
               </span>
               <span className="ml-2 hidden text-xs text-slate-500 sm:inline">
                 Mondovia Private Limited
@@ -34,10 +34,10 @@ export default function HomePage() {
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-4 py-16 sm:px-6">
         <div className="max-w-2xl">
           <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
-            SERVOPS &middot; Mondovia Private Limited
+            MondOps &middot; Mondovia Private Limited
           </span>
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-5xl">
-            Service Operations &amp; Request Management
+            Request Intake &amp; Ops Console
           </h1>
           <p className="mt-4 text-base text-slate-600 leading-relaxed sm:text-lg">
             Customers can submit local service requests in seconds without

@@ -43,10 +43,10 @@ export function OpsShell({ staffName, staffEmail, children }: OpsShellProps) {
         <div className="flex h-16 items-center justify-between border-b border-slate-200 px-5">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-              S
+              M
             </div>
             <div className="leading-tight">
-              <p className="text-sm font-semibold text-slate-900">SERVOPS</p>
+              <p className="text-sm font-semibold text-slate-900">MondOps</p>
               <p className="text-[11px] text-slate-500">Operations Console</p>
             </div>
           </Link>

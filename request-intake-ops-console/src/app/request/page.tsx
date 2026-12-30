@@ -15,11 +15,11 @@ export default function PublicRequestPage() {
         <div className="mx-auto flex h-16 max-w-4xl items-center justify-between px-4 sm:px-6">
           <Link href="/" className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-sm font-bold text-white">
-              S
+              M
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-900 leading-none">
-                SERVOPS
+                MondOps
               </p>
               <p className="mt-0.5 text-xs text-slate-500">
                 Mondovia Service Request Intake

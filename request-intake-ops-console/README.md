@@ -1,6 +1,6 @@
-# SERVOPS — Request Intake & Ops Console
+# MondOps — Request Intake & Ops Console
 
-**Service Operations & Request Management Platform** for **Mondovia Private Limited**.
+**MondOps** is a full-stack service request intake and operations management platform for **Mondovia Private Limited**.
 
 A full-stack customer service request intake portal and secured internal operations console built with **Next.js (App Router)**, **TypeScript (strict mode)**, **Tailwind CSS**, **Supabase PostgreSQL**, **Supabase Auth**, **Zod**, **React Hook Form**, and **Vitest**.
 
@@ -128,9 +128,11 @@ Copy `.env.example` to `.env.local` and fill in your Supabase project values (fo
 
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
+
+> **Note:** Legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY` is also supported as a fallback if `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` is not set.
 
 > **Security Note:** This application intentionally does **not** use `SUPABASE_SERVICE_ROLE_KEY` at runtime. All staff queries and RPC calls execute with the authenticated staff user's session under PostgreSQL RLS.
 
@@ -222,7 +224,7 @@ For database-level RLS verification, run `supabase/verify_rls.sql` in Supabase S
 2. Import the `request-intake-ops-console` directory into Vercel.
 3. Configure Environment Variables in Vercel Project Settings:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` *(or legacy `NEXT_PUBLIC_SUPABASE_ANON_KEY`)*
    - `NEXT_PUBLIC_SITE_URL` *(your Vercel production URL, e.g. `https://your-app.vercel.app`)*
 4. In Supabase Dashboard → **Authentication → URL Configuration**, add your Vercel URL to **Site URL** and **Redirect URLs**.
 5. Deploy. Verify `/request` submits a real record, `/login` authenticates a provisioned staff account, and RLS policies remain enabled.

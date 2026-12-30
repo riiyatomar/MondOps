@@ -70,7 +70,7 @@ export function SupabaseSetupNotice() {
           </p>
           <pre className="overflow-x-auto rounded-lg bg-slate-900 p-3 font-mono text-xs text-slate-100">
 {`NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key`}
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key`}
           </pre>
           <p className="text-xs text-amber-800">
             Then run the SQL migrations in{" "}

@@ -113,7 +113,7 @@ export function supabaseNotConfiguredResponse() {
   return NextResponse.json(
     {
       error:
-        "Supabase is not configured on this server. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY.",
+        "Supabase is not configured on this server. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY (or NEXT_PUBLIC_SUPABASE_ANON_KEY).",
       code: "SUPABASE_UNCONFIGURED",
     },
     { status: 503 }

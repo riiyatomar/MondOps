@@ -15,11 +15,11 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "SERVOPS | Service Operations & Request Management Platform",
-    template: "%s | SERVOPS",
+    default: "MondOps | Service Operations & Request Management Platform",
+    template: "%s | MondOps",
   },
   description:
-    "Service Operations & Request Management Platform for Mondovia Private Limited.",
+    "MondOps — Customer service request intake and staff operations platform for Mondovia Private Limited.",
 };
 
 export default function RootLayout({

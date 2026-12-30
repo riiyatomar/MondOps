@@ -19,11 +19,11 @@ export default function LoginPage() {
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2.5">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-base font-bold text-white shadow-xs">
-              S
+              M
             </div>
           </Link>
           <h1 className="mt-4 text-2xl font-bold tracking-tight text-slate-900">
-            SERVOPS Staff Console
+            MondOps Staff Console
           </h1>
           <p className="mt-1.5 text-sm text-slate-500">
             Sign in with your authorized Mondovia staff account.
