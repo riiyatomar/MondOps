@@ -35,10 +35,10 @@ AS $$
   );
 $$;
 
-REVOKE ALL ON FUNCTION public.current_staff_id() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.current_staff_id() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.current_staff_id() TO authenticated;
 
-REVOKE ALL ON FUNCTION public.is_active_staff() FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.is_active_staff() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.is_active_staff() TO authenticated;
 
 -- -----------------------------------------------------------------------------
@@ -352,7 +352,7 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.transition_request_status(uuid, text) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.transition_request_status(uuid, text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.transition_request_status(uuid, text) TO authenticated;
 
 -- =============================================================================
@@ -472,5 +472,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.assign_provider_to_request(uuid, uuid) FROM PUBLIC;
+REVOKE ALL ON FUNCTION public.assign_provider_to_request(uuid, uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.assign_provider_to_request(uuid, uuid) TO authenticated;
