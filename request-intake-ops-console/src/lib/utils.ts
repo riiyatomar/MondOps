@@ -41,5 +41,9 @@ export function getTodayIsoDate(): string {
 }
 
 export function sanitizePostgrestFilterTerm(input: string): string {
-  return input.replace(/[,()*%\\]/g, " ").trim().slice(0, 80);
+  return input
+    .replace(/[,()*%\\.:'"{}]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 80);
 }

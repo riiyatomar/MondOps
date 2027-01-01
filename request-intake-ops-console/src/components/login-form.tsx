@@ -19,7 +19,12 @@ export function LoginForm({ isConfigured }: { isConfigured: boolean }) {
 
   const rawNext = searchParams.get("next");
   const safeNext =
-    rawNext && rawNext.startsWith("/dashboard") ? rawNext : "/dashboard";
+    rawNext &&
+    (rawNext === "/dashboard" || rawNext.startsWith("/dashboard/")) &&
+    !rawNext.startsWith("//") &&
+    !rawNext.includes("\\")
+      ? rawNext
+      : "/dashboard";
 
   const {
     register,

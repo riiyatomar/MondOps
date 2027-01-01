@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { sanitizePostgrestFilterTerm } from "@/lib/utils";
 import {
   assignProviderSchema,
   createRequestServerSchema,
@@ -87,5 +88,14 @@ describe("Zod validation schemas", () => {
       expect(parsed.data.pageSize).toBe(10);
       expect(parsed.data.status).toBe("all");
     }
+  });
+
+  it("sanitizes PostgREST filter terms against syntax injection", () => {
+    expect(
+      sanitizePostgrestFilterTerm("Aarav,status.eq.closed(test)%:\\\"'{}*")
+    ).toBe("Aarav status eq closed test");
+    expect(sanitizePostgrestFilterTerm("  +91 98450 11001  ")).toBe(
+      "+91 98450 11001"
+    );
   });
 });

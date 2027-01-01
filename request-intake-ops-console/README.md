@@ -33,7 +33,7 @@ The application provides two separated experiences backed by one relational Post
 
 - **Framework:** Next.js 16 (App Router) + React 19
 - **Language:** TypeScript (strict mode)
-- **Styling & UI:** Tailwind CSS v4, Radix UI primitives (`dialog`, `label`, `separator`, `slot`), `class-variance-authority`, `lucide-react`, `sonner`
+- **Styling & UI:** Tailwind CSS v4, Radix UI primitives (`dialog`, `label`, `slot`), `class-variance-authority`, `lucide-react`, `sonner`
 - **Database & Auth:** Supabase PostgreSQL + Supabase Auth (`@supabase/supabase-js`, `@supabase/ssr`)
 - **Validation & Forms:** Zod v4 + React Hook Form (`@hookform/resolvers`)
 - **Testing:** Vitest
@@ -233,6 +233,8 @@ For database-level RLS verification, run `supabase/verify_rls.sql` in Supabase S
 
 ## 14. Known Limitations
 
-- **Live Supabase Credentials Required:** This repository was built without live Supabase/Vercel credentials, so live database execution, RLS script execution, and Vercel deployment must be performed after setting `.env.local` and Vercel environment variables.
-- **No In-App Rate Limiting Yet:** Public `POST /api/requests` validates strictly and prevents duplicate double-submit clicks in the UI, but distributed server-side rate limiting (e.g., Upstash Redis / Vercel WAF) is recommended before high-traffic production use.
+- **Live Supabase Connected & Verified:** Schema, RLS policies, explicit `anon` RPC execute revokes, seed data, anonymous request intake (`REQ-2026-0104`), anonymous read/write denials, and the full authenticated staff workflow (34/34 assertions) have all been verified against the hosted Supabase project.
+- **Deployment Pending:** Vercel production deployment has not been run yet — follow Section 13 above and set Vercel Root Directory to `request-intake-ops-console`.
+- **Browser / E2E QA:** Verified via live HTTP/API & SSR E2E suites against hosted Supabase; visual screenshot QA in Chrome requires remote debugging (`chrome://inspect/#remote-debugging`) to be enabled.
+- **No Distributed Rate Limiting Yet:** Public `POST /api/requests` validates strictly and prevents duplicate double-submit clicks in the UI, but distributed server-side rate limiting (e.g., Upstash Redis / Vercel WAF) is recommended before high-traffic production use.
 - **No CSV Export / Staff Management UI:** Staff accounts are intentionally provisioned via Supabase Auth + SQL for stronger security and minimal attack surface.
