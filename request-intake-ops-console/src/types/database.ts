@@ -18,6 +18,8 @@ export type AuditEventType =
   | "status_changed"
   | "provider_assigned";
 
+export type StaffRole = "staff" | "admin";
+
 export interface ProviderRow {
   id: string;
   name: string;
@@ -27,6 +29,13 @@ export interface ProviderRow {
   language: ProviderLanguage;
   is_active: boolean;
   created_at: string;
+  updated_at?: string;
+}
+
+export interface ProviderCounts {
+  total: number;
+  active: number;
+  inactive: number;
 }
 
 export interface StaffMemberRow {
@@ -34,6 +43,7 @@ export interface StaffMemberRow {
   user_id: string;
   email: string;
   full_name: string;
+  role: StaffRole;
   is_active: boolean;
   created_at: string;
 }

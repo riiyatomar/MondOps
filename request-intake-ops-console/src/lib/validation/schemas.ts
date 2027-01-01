@@ -2,6 +2,7 @@ import { z } from "zod";
 import {
   DEFAULT_PAGE_SIZE,
   MAX_PAGE_SIZE,
+  PROVIDER_LANGUAGES,
   REQUEST_LANGUAGES,
   REQUEST_STATUSES,
   SERVICE_TYPES,
@@ -127,3 +128,97 @@ export const listRequestsQuerySchema = z.object({
 });
 
 export type ListRequestsQuery = z.infer<typeof listRequestsQuerySchema>;
+
+export const providerFormSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(2, "Full name must be at least 2 characters.")
+    .max(120, "Full name must be under 120 characters."),
+  phone: z
+    .string()
+    .trim()
+    .regex(PHONE_REGEX, "Enter a valid phone number (7–20 digits/symbols).")
+    .refine(
+      (val) => {
+        const digits = val.replace(/\D/g, "").length;
+        return digits >= 7 && digits <= 15;
+      },
+      "Phone number must contain between 7 and 15 digits."
+    ),
+  serviceType: z.enum(SERVICE_TYPES, {
+    message: "Please select a valid service type.",
+  }),
+  city: z
+    .string()
+    .trim()
+    .min(2, "City must be at least 2 characters.")
+    .max(80, "City must be under 80 characters."),
+  area: z
+    .string()
+    .trim()
+    .max(80, "Area must be under 80 characters.")
+    .optional()
+    .or(z.literal("")),
+  language: z.enum(PROVIDER_LANGUAGES, {
+    message: "Please choose English, Hindi, or Both.",
+  }),
+});
+
+export type ProviderFormInput = z.infer<typeof providerFormSchema>;
+
+export const providerServerSchema = providerFormSchema
+  .extend({
+    isActive: z.boolean().optional(),
+  })
+  .strict()
+  .refine(
+    (data) => {
+      const combined = data.area?.trim()
+        ? `${data.area.trim()}, ${data.city.trim()}`
+        : data.city.trim();
+      return combined.length >= 2 && combined.length <= 120;
+    },
+    {
+      message: "Combined area and city must be 120 characters or fewer.",
+      path: ["area"],
+    }
+  );
+
+export const providerUpdateServerSchema = providerFormSchema
+  .strict()
+  .refine(
+    (data) => {
+      const combined = data.area?.trim()
+        ? `${data.area.trim()}, ${data.city.trim()}`
+        : data.city.trim();
+      return combined.length >= 2 && combined.length <= 120;
+    },
+    {
+      message: "Combined area and city must be 120 characters or fewer.",
+      path: ["area"],
+    }
+  );
+
+export const providerStatusSchema = z
+  .object({
+    isActive: z.boolean({
+      message: "Active status must be a boolean.",
+    }),
+  })
+  .strict();
+
+export const listProvidersQuerySchema = z.object({
+  search: z.string().trim().max(80).optional().default(""),
+  serviceType: z
+    .union([z.enum(SERVICE_TYPES), z.literal("all"), z.literal("")])
+    .optional()
+    .default("all"),
+  status: z
+    .enum(["all", "active", "inactive"])
+    .optional()
+    .default("all"),
+  activeOnly: z.enum(["true", "false"]).optional(),
+});
+
+export type ListProvidersQuery = z.infer<typeof listProvidersQuerySchema>;

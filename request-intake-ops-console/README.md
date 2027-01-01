@@ -25,7 +25,8 @@ The application provides two separated experiences backed by one relational Post
 - Request detail view with customer details, workflow controls, confirmation dialog, chronological audit timeline, and full assignment history.
 - Smart provider ordering in the assignment dropdown (active providers only, prioritized by matching service type, area, and language).
 - Atomic PostgreSQL RPC functions using `FOR UPDATE` / `FOR SHARE` row locking to prevent concurrent transition bypasses.
-- Automated Vitest test suite covering status transitions, provider assignment rules, audit events, and Zod schemas.
+- Admin-only **Provider Management** module (`/dashboard/providers`) with RBAC (`admin` vs `staff`), summary counts, search/filtering, Add/Edit modal, duplicate prevention, and soft activate/deactivate (no physical deletes so historical assignments remain intact).
+- Automated Vitest test suite covering status transitions, provider assignment rules, Provider Management RBAC, audit events, API routes, and Zod schemas.
 
 ---
 
@@ -113,11 +114,12 @@ Triggers handle unique `request_number` generation (`REQ-YYYY-XXXX`), `updated_a
 ## 6. Supabase Setup, Migrations & Seed
 
 1. Create a Supabase project at <https://supabase.com/dashboard>.
-2. Open **SQL Editor** in your Supabase project and run these scripts **in order**:
+3. Open **SQL Editor** in your Supabase project and run these scripts **in order**:
    - `supabase/migrations/001_initial_schema.sql`
    - `supabase/migrations/002_rls_and_rpcs.sql`
+   - `supabase/migrations/003_provider_management_rbac.sql` *(adds `staff_members.role`, Admin-only provider RLS policies, and `admin_*_provider` RPCs without auto-promoting existing staff)*
    - `supabase/seed.sql` *(safe to re-run; uses fixed UUIDs and `ON CONFLICT DO NOTHING`)*
-3. Optional security verification: run `supabase/verify_rls.sql` in the SQL Editor. It executes inside `BEGIN ... ROLLBACK` so no test rows remain, and verifies anonymous, non-staff, and staff permissions plus invalid status transitions and audit event creation.
+4. Optional security verification: run `supabase/verify_rls.sql` and `supabase/verify_provider_rbac.sql` in the SQL Editor. Both execute inside `BEGIN ... ROLLBACK` so no test rows remain.
 4. In **Authentication → Providers → Email**, keep Email sign-in enabled and disable public sign-ups (**Authentication → Sign In / Providers → Allow new users to sign up = OFF**).
 
 ---
@@ -148,15 +150,34 @@ Because public staff registration is disabled:
 4. In **SQL Editor**, insert a corresponding row into `public.staff_members`:
 
 ```sql
-INSERT INTO public.staff_members (user_id, email, full_name, is_active)
+INSERT INTO public.staff_members (user_id, email, full_name, role, is_active)
 VALUES (
   '<AUTH_USER_UUID>',
   'ops.admin@mondovia.in',
   'Operations Admin',
+  'staff',
   true
 )
 ON CONFLICT (user_id) DO NOTHING;
 ```
+
+### Designating the Initial Administrator (RBAC)
+
+Migration `003_provider_management_rbac.sql` adds `role` defaulting to `'staff'` and **never** auto-promotes existing staff members. To grant **Admin** privileges (required for adding, editing, activating, and deactivating providers in `/dashboard/providers`), run this manually in Supabase **SQL Editor**:
+
+```sql
+UPDATE public.staff_members
+SET role = 'admin'
+WHERE email = '<ADMIN_EMAIL>'
+  AND is_active = true;
+```
+
+| Capability | Regular Staff (`staff`) | Administrator (`admin`) |
+| --- | --- | --- |
+| View requests, details & histories | Yes | Yes |
+| Assign active providers & update request statuses | Yes | Yes |
+| View providers in Provider Management | Yes (read-only) | Yes |
+| Add, edit, activate & deactivate providers | **No** (`403` + RLS blocked) | Yes |
 
 5. Sign in at `/login` using those credentials.
 

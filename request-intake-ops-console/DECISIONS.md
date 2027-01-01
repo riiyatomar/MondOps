@@ -44,7 +44,15 @@
 - **No Live Credentials in Repo:** Live Supabase connection, `verify_rls.sql` execution against a hosted database, and Vercel deployment were not fabricated and must be completed using your project credentials.
 - **Optional Features Skipped/Included:** Included lightweight dashboard status count cards and smart provider matching order (priority sorting by service type, area, and language) since they required zero extra dependencies and stayed cleanly within the core data model. Skipped CSV export and duplicate-request warnings to prioritize core correctness and security.
 
-## 7. Details to Fill In Before Submission
+## 7. Provider Management & Role-Based Access Control (Migration 003)
+
+- **Role Column Defaulting to `'staff'`:** Added `staff_members.role` (`CHECK (role IN ('staff', 'admin')) DEFAULT 'staff'`) so all existing staff keep operational access without auto-promotion to admin. Initial admin designation is performed explicitly via SQL in Supabase Dashboard.
+- **Defense-in-Depth Admin Enforcement:** Admin-only mutations are enforced simultaneously by: (1) Next.js server helper `getAuthenticatedAdmin()` (`403 ADMIN_REQUIRED`), (2) PostgreSQL RLS policies (`providers_admin_insert`, `providers_admin_update` checking non-recursive `public.is_admin_staff()`), and (3) `SECURITY DEFINER` RPCs (`admin_create_provider`, `admin_update_provider`, `admin_set_provider_active`) with `REVOKE ALL FROM PUBLIC, anon`.
+- **Soft Activation Only (No Physical Deletes):** `DELETE` is revoked from `anon` and `authenticated` on `providers`. Deactivating a provider preserves every historical assignment and audit record while blocking new assignments via `assign_provider_to_request`.
+- **City / Area Compatibility:** The existing `providers.city_area` column is preserved untouched. `splitCityArea` / `composeCityArea` present separate **City** (required) and **Area** (optional) fields in the UI without breaking existing schemas, seeds, or joins.
+- **Duplicate Prevention:** Normalized phone digits + `service_type` are checked inside both RPCs and enforced by the unique functional index `idx_providers_unique_phone_service` (one phone number can still serve a different service type).
+
+## 8. Details to Fill In Before Submission
 
 - **Time spent:** `[REPLACE WITH ACTUAL HOURS SPENT]`
 - **Supabase Project URL / Ref:** `[REPLACE AFTER CREATING PROJECT]`

@@ -258,6 +258,11 @@ export default async function RequestDetailPage({ params }: DetailPageProps) {
                       <DataTableRow key={row.id}>
                         <DataTableCell className="font-medium text-slate-900">
                           {row.provider?.name ?? "Unknown provider"}
+                          {row.provider && !row.provider.is_active ? (
+                            <span className="ml-2 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                              Inactive
+                            </span>
+                          ) : null}
                           {row.provider_id === request.assigned_provider_id ? (
                             <span className="ml-2 rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-medium text-blue-700">
                               Current

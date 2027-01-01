@@ -7,6 +7,23 @@ interface RpcErrorLike {
 }
 
 const KNOWN_RPC_ERRORS: Record<string, { status: number; message: string }> = {
+  ADMIN_REQUIRED: {
+    status: 403,
+    message: "Only administrators can manage service providers.",
+  },
+  DUPLICATE_PROVIDER: {
+    status: 409,
+    message:
+      "A provider with this phone number and service type already exists.",
+  },
+  INVALID_ID: {
+    status: 400,
+    message: "Invalid identifier format.",
+  },
+  INVALID_INPUT: {
+    status: 400,
+    message: "Invalid input payload.",
+  },
   UNAUTHORIZED_STAFF: {
     status: 403,
     message: "You do not have permission to perform this staff action.",
@@ -85,6 +102,16 @@ export function mapRpcErrorToResponse(error: RpcErrorLike) {
     return NextResponse.json(
       { error: "Access denied.", code: "FORBIDDEN" },
       { status: 403 }
+    );
+  }
+
+  if (error.code === "23505") {
+    return NextResponse.json(
+      {
+        error: "A matching record already exists.",
+        code: "DUPLICATE_PROVIDER",
+      },
+      { status: 409 }
     );
   }
 

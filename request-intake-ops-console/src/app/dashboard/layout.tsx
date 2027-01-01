@@ -27,7 +27,11 @@ export default async function DashboardLayout({
   }
 
   return (
-    <OpsShell staffName={auth.staff.full_name} staffEmail={auth.staff.email}>
+    <OpsShell
+      staffName={auth.staff.full_name}
+      staffEmail={auth.staff.email}
+      staffRole={auth.staff.role}
+    >
       {children}
     </OpsShell>
   );

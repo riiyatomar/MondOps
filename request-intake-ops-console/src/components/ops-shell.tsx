@@ -8,14 +8,17 @@ import {
   ExternalLink,
   LayoutDashboard,
   Menu,
+  Users,
   X,
 } from "lucide-react";
 import { SignOutButton } from "@/components/sign-out-button";
 import { cn } from "@/lib/utils";
+import type { StaffRole } from "@/types/database";
 
 interface OpsShellProps {
   staffName: string;
   staffEmail: string;
+  staffRole: StaffRole;
   children: React.ReactNode;
 }
 
@@ -27,9 +30,20 @@ const NAV_ITEMS = [
     icon: ClipboardList,
     exact: false,
   },
+  {
+    href: "/dashboard/providers",
+    label: "Provider Management",
+    icon: Users,
+    exact: false,
+  },
 ];
 
-export function OpsShell({ staffName, staffEmail, children }: OpsShellProps) {
+export function OpsShell({
+  staffName,
+  staffEmail,
+  staffRole,
+  children,
+}: OpsShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -164,7 +178,9 @@ export function OpsShell({ staffName, staffEmail, children }: OpsShellProps) {
           <div className="flex items-center gap-3">
             <div className="hidden text-right sm:block">
               <p className="text-xs font-medium text-slate-900">{staffName}</p>
-              <p className="text-[11px] text-slate-500">Active Staff</p>
+              <p className="text-[11px] text-slate-500">
+                {staffRole === "admin" ? "Administrator" : "Active Staff"}
+              </p>
             </div>
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
               {staffName.slice(0, 1).toUpperCase()}
