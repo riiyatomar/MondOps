@@ -74,8 +74,8 @@
 
 ## 8. Submission Details
 
-- **Time spent:** `~7–8 hours` *(as recorded by project owner)*
+- **Time spent:** `~7–8 hours` 
 - **Repository:** <https://github.com/riiyatomar/MondOps>
 - **Live Vercel Deployment:** <https://mond-ops-n8kv.vercel.app>
-- **Demo Staff / Admin Credentials:** `[Share privately with evaluators — never commit real passwords to Git]`
-- **Walkthrough Recording URL:** `[PLACEHOLDER — ADD RECORDING LINK BEFORE SUBMISSION]`
+- **Demo Staff / Admin Credentials:** `Shared in email`
+- **Walkthrough Recording URL:** [Watch MondOps Walkthrough](https://drive.google.com/file/d/1sb_N-lS8l89vvyPuPTM1QDcBaGRqEtwG/view?usp=sharing)

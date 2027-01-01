@@ -306,4 +306,4 @@ Latest full run after implementing Migration `003` and Provider Management (comm
 
 ## 13. Walkthrough Recording
 
-- **Recording URL:** `[PLACEHOLDER — ADD LOOM / GOOGLE DRIVE / YOUTUBE WALKTHROUGH LINK BEFORE SUBMISSION]`
+- **Recording URL:** [Watch MondOps Walkthrough](https://drive.google.com/file/d/1sb_N-lS8l89vvyPuPTM1QDcBaGRqEtwG/view?usp=sharing)
